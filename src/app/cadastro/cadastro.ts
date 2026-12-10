@@ -1,13 +1,28 @@
 import { Component } from '@angular/core';
 import { FlexLayoutModule } from '@angular/flex-layout';
-import {MatCardModule} from '@angular/material/card';
-import {FormsModule} from '@angular/forms';
+import {MatCardHeader, MatCardModule} from '@angular/material/card';
 import {MatFormFieldModule} from '@angular/material/form-field';
+import {MatInputModule} from '@angular/material/input';
+import {FormsModule} from '@angular/forms';
+import { MatIcon } from '@angular/material/icon';
+import {MatIconModule} from '@angular/material/icon'
+import {MatButtonModule} from '@angular/material/button'
 
 @Component({
-  imports: [FlexLayoutModule, MatCardModule, FormsModule, MatFormFieldModule],
+  imports: [
+    FlexLayoutModule,
+    MatCardModule,
+    FormsModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatCardHeader,
+    MatIcon,
+    MatIconModule,
+    MatButtonModule
+],
   selector: 'app-cadastro',
   styleUrl: './cadastro.scss',
   templateUrl: './cadastro.html',
+  standalone: true,
 })
 export class Cadastro {}

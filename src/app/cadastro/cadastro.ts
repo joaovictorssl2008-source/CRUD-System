@@ -8,7 +8,7 @@ import { MatIcon } from '@angular/material/icon';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { Cliente } from './cliente';
-
+import { ClienteService } from './cliente.service';
 @Component({
   imports: [
     FlexLayoutModule,
@@ -28,6 +28,8 @@ import { Cliente } from './cliente';
 })
 export class Cadastro {
   cliente: Cliente = Cliente.newCliente();
+
+  constructor(private clienteService: ClienteService) {}
 
   salvar() {
     console.log('Dados do cliente:', this.cliente);

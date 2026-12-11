@@ -1,6 +1,6 @@
 <div fxLayout="row" fxLayoutAlign="center">
   <div fxLayout="column" fxFlex="900px">
-    <form class="mt-60" #clientesfrm="ngForm">
+    <form class="mt-60" #clientesfrm="ngForm" (ngSubmit)="salvar()">
       <mat-card>
         <mat-card-header>
           <mat-card-title>Cadastro de Clientes</mat-card-title>
@@ -11,7 +11,13 @@
             <div fxLayout="column" fxFlex="800px">
               <mat-form-field class="full-width" appearance="outline">
                 <mat-label>Nome do Cliente:*</mat-label>
-                <input matInput type="text" placeholder="Ex: João da Silva" />
+                <input
+                  matInput
+                  type="text"
+                  [(ngModel)]="cliente.nome"
+                  name="nome"
+                  placeholder="Ex: João da Silva"
+                />
               </mat-form-field>
             </div>
           </div>
@@ -20,7 +26,30 @@
             <div fxLayout="column" fxFlex="400px">
               <mat-form-field class="full-width" appearance="outline">
                 <mat-label>Email:*</mat-label>
-                <input matInput type="text" placeholder="Digite seu Email" />
+
+                <input
+                  matInput
+                  type="text"
+                  [(ngModel)]="cliente.email"
+                  name="email"
+                  placeholder="Digite seu Email"
+                />
+              </mat-form-field>
+            </div>
+          </div>
+
+          <div fxLayout="row" fxLayoutAlign="start" fxLayoutGap="16px">
+            <div fxLayout="column" fxFlex="400px">
+              <mat-form-field class="full-width" appearance="outline">
+                <mat-label>CPF:*</mat-label>
+
+                <input
+                  matInput
+                  type="text"
+                  [(ngModel)]="cliente.cpf"
+                  name="cpf"
+                  placeholder="xxx.xxx.xxx-xx"
+                />
               </mat-form-field>
             </div>
           </div>
@@ -29,7 +58,13 @@
             <div fxLayout="column" fxFlex="400px">
               <mat-form-field class="full-width" appearance="outline">
                 <mat-label>Data de nascimento:*</mat-label>
-                <input matInput type="text" placeholder="xx/xx/xxxx" />
+                <input
+                  matInput
+                  type="text"
+                  [(ngModel)]="cliente.dataNascimento"
+                  name="dataNascimento"
+                  placeholder="xx/xx/xxxx"
+                />
               </mat-form-field>
             </div>
           </div>
@@ -39,7 +74,7 @@
             <mat-icon fontIcon="save"></mat-icon>
             Salvar
           </button>
-       
+
           <button mat-flat-button color="primary">
             <mat-icon fontIcon="refresh"></mat-icon>
             Atualizar
@@ -49,7 +84,6 @@
             <mat-icon fontIcon="clear"></mat-icon>
             Limpar
           </button>
-        
         </mat-card-actions>
       </mat-card>
     </form>

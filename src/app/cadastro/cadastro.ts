@@ -8,7 +8,7 @@ import { MatIcon } from '@angular/material/icon';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { Cliente } from './cliente';
-import { ClienteService } from './cliente.service';
+import { ClienteService } from './cliente';
 @Component({
   imports: [
     FlexLayoutModule,

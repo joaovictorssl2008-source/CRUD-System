@@ -26,6 +26,8 @@ import { ClienteService } from './cliente.service';
   templateUrl: './cadastro.html',
   standalone: true,
 })
+
+  
 export class Cadastro {
   cliente: Cliente = Cliente.newCliente();
 

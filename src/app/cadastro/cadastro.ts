@@ -31,6 +31,6 @@ export class Cadastro {
   constructor(private clienteService: ClienteService) {}
 
   salvar() {
-    console.log('Dados do cliente:', this.cliente);
+    this.clienteService.salvar(this.cliente);
   }
 }

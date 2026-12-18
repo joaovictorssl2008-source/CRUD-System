@@ -26,6 +26,7 @@ import { CommonModule } from '@angular/common';
 })
 export class Consulta {
   listaClientes: Cliente[] = [];
+  colunasTable: string []= ["id", "home", "cpf", "dataNascimento", "email"]
 
   constructor(private service: ClienteService) {}
 

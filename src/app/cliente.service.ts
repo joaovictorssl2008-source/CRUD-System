@@ -25,7 +25,7 @@ export class ClienteService {
       return clientes;
     }
     const clientes: Cliente[] = [];
-    localStorage.setItem(ClienteService.REPO_CLIENTES, JSON.stringify(clientes));
+    localStorage.setItem(ClienteService.REPO_CLIENTES, JSON.stringify(Storage));
 
     return clientes;
   }

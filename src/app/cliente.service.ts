@@ -27,12 +27,6 @@ export class ClienteService {
       if (Array.isArray(clientes)) {
         return clientes;
       }
-      if (clientes && typeof clientes === 'object' && Object.keys(clientes).length === 0) {
-        const clientesVazios: Cliente[] = [];
-        localStorage.setItem(ClienteService.REPO_CLIENTES, JSON.stringify(clientesVazios));
-        return clientesVazios;
-      }
-      throw new Error('O armazenamento local de clientes contém dados inválidos.');
     }
     const clientes: Cliente[] = [];
     localStorage.setItem(ClienteService.REPO_CLIENTES, JSON.stringify(clientes));

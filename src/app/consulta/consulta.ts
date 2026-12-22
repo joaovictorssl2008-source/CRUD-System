@@ -31,7 +31,10 @@ import { CommonModule } from '@angular/common';
 export class Consulta implements OnInit {
   listaClientes: Cliente[] = [];
   colunasTable: string[] = ['id', 'nome', 'cpf',  'dataNascimento', 'email'];
+<<<<<<< HEAD
 nome: any;
+=======
+>>>>>>> 4e2afaa947134daad1393d4e375a5d3f55aa0320
 
   constructor(private service: ClienteService) {}
 

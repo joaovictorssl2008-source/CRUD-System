@@ -13,18 +13,14 @@ export class ClienteService {
     localStorage.setItem(ClienteService.REPO_CLIENTES, JSON.stringify(storage));
   }
 
-  pesquisarClientes(nome: string): Cliente[] {
-    const filtro = nome.trim().toLowerCase();
-    return this.obterStorage().filter((cliente) =>
-      (cliente.nome ?? '').toLowerCase().includes(filtro),
-    );
+  pesquisarClientes(nome: string): Cliente[]{
+    return this.obterStorage()
   }
 
   private obterStorage(): Cliente[] {
     const repositorioClientes = localStorage.getItem(ClienteService.REPO_CLIENTES);
     if (repositorioClientes) {
-      const clientes: unknown = JSON.parse(repositorioClientes);
-      if (Array.isArray(clientes)) {
+      const clientes: Cliente = JSON.parse(repositorioClientes);
         return clientes;
       }
     }
@@ -33,4 +29,4 @@ export class ClienteService {
 
     return clientes;
   }
-}
+

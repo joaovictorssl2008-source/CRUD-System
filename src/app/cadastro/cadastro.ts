@@ -33,4 +33,12 @@ export class Cadastro {
   salvar() {
     this.clienteService.salvar(this.cliente);
   }
+
+  atualizar() {
+    this.clienteService.atualizar(this.cliente);
+  }
+
+  limpar() {
+    this.cliente = Cliente.newCliente();
+  }
 }

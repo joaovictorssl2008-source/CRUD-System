@@ -31,12 +31,15 @@ import { CommonModule } from '@angular/common';
 export class Consulta implements OnInit {
   listaClientes: Cliente[] = [];
   colunasTable: string[] = ['id', 'nome', 'cpf',  'dataNascimento', 'email'];
-nome: any;
+  nome = '';
 
   constructor(private service: ClienteService) {}
 
   ngOnInit() {
     this.listaClientes = this.service.pesquisarClientes('');
-    
+  }
+
+  pesquisar() {
+    this.listaClientes = this.service.pesquisarClientes(this.nome);
   }
 }

@@ -23,10 +23,12 @@ export class ClienteService {
       const clientes: Cliente = JSON.parse(repositorioClientes);
         return clientes;
       }
-    }
+    
     const clientes: Cliente[] = [];
     localStorage.setItem(ClienteService.REPO_CLIENTES, JSON.stringify(clientes));
 
     return clientes;
+  
+   } 
   }
 

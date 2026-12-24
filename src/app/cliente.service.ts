@@ -13,22 +13,20 @@ export class ClienteService {
     localStorage.setItem(ClienteService.REPO_CLIENTES, JSON.stringify(storage));
   }
 
-  pesquisarClientes(nome: string): Cliente[]{
-    return this.obterStorage()
+  pesquisarClientes(nome: string): Cliente[] {
+    return this.obterStorage();
   }
 
   private obterStorage(): Cliente[] {
     const repositorioClientes = localStorage.getItem(ClienteService.REPO_CLIENTES);
     if (repositorioClientes) {
-      const clientes: Cliente = JSON.parse(repositorioClientes);
-        return clientes;
-      }
-    
+      const clientes: Cliente[] = JSON.parse(repositorioClientes);
+      return clientes;
+    }
+
     const clientes: Cliente[] = [];
     localStorage.setItem(ClienteService.REPO_CLIENTES, JSON.stringify(clientes));
 
     return clientes;
-  
-   } 
   }
-
+}

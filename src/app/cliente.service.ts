@@ -17,7 +17,7 @@ export class ClienteService {
     const clientes = this.obterStorage();
     if (!nomeBusca){
 
-      return clientes;
+      return clientes   ;
     }
     return clientes.filter(cliente => cliente.nome?.indexOf(nomeBusca) !== -1)
   }

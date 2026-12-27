@@ -10,9 +10,9 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { ClienteService } from '../cliente.service';
 import { Cliente } from '../cadastro/cliente';
 import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 @Component({
   imports: [
-    
     MatInputModule,
     MatCardModule,
     FlexLayoutModule,
@@ -22,7 +22,6 @@ import { CommonModule } from '@angular/common';
     MatButtonModule,
     MatFormFieldModule,
     CommonModule,
-    
   ],
   selector: 'app-consulta',
   styleUrl: './consulta.scss',
@@ -30,10 +29,15 @@ import { CommonModule } from '@angular/common';
 })
 export class Consulta implements OnInit {
   listaClientes: Cliente[] = [];
-  colunasTable: string[] = ['id', 'nome', 'cpf',  'dataNascimento', 'email'];
+  colunasTable: string[] = ['id', 'nome', 'cpf', 'dataNascimento', 'email'];
   nome = '';
 
-  constructor(private service: ClienteService) {}
+  constructor(
+    private service: ClienteService,
+    private router: Router,
+  ) {
+    
+  }
 
   ngOnInit() {
     this.listaClientes = this.service.pesquisarClientes('');
@@ -41,5 +45,8 @@ export class Consulta implements OnInit {
 
   pesquisar() {
     this.listaClientes = this.service.pesquisarClientes(this.nome);
+  }
+  preparaEditar(id: string) {
+    console.log('ID RECEBIDO: ', id);
   }
 }

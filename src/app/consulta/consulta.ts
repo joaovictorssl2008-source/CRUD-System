@@ -28,6 +28,7 @@ import { Router } from '@angular/router';
   templateUrl: './consulta.html',
 })
 export class Consulta implements OnInit {
+  nomeBusca: string = "";
   listaClientes: Cliente[] = [];
   colunasTable: string[] = ['id', 'nome', 'cpf', 'dataNascimento', 'email','acoes'];
   nome = '';
@@ -42,7 +43,7 @@ export class Consulta implements OnInit {
   }
 
   pesquisar() {
-    this.listaClientes = this.service.pesquisarClientes(this.nome);
+    this.listaClientes = this.service.pesquisarClientes(this.nomeBusca);
   }
   preparaEditar(id: string) {
     this.router.navigate(['/cadastro'], { queryParams: { id: id } });

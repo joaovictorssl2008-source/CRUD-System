@@ -35,7 +35,7 @@ export class Consulta implements OnInit {
 
   constructor(
     private service: ClienteService,
-    private router: Router,
+    private router: Router
   ) {}
 
   ngOnInit() {
@@ -46,6 +46,6 @@ export class Consulta implements OnInit {
     this.listaClientes = this.service.pesquisarClientes(this.nomeBusca);
   }
   preparaEditar(id: string) {
-    this.router.navigate(['/cadastro'], { queryParams: { id: id } });
+    this.router.navigate(['/cadastro'], { queryParams: { "id": id } });
   }
 }

@@ -28,14 +28,14 @@ import { Router } from '@angular/router';
   templateUrl: './consulta.html',
 })
 export class Consulta implements OnInit {
-  nomeBusca: string = "";
+  nomeBusca: string = '';
   listaClientes: Cliente[] = [];
-  colunasTable: string[] = ['id', 'nome', 'cpf', 'dataNascimento', 'email','acoes'];
+  colunasTable: string[] = ['id', 'nome', 'cpf', 'dataNascimento', 'email', 'acoes'];
   nome = '';
 
   constructor(
     private service: ClienteService,
-    private router: Router
+    private router: Router,
   ) {}
 
   ngOnInit() {
@@ -46,6 +46,6 @@ export class Consulta implements OnInit {
     this.listaClientes = this.service.pesquisarClientes(this.nomeBusca);
   }
   preparaEditar(id: string) {
-    this.router.navigate(['/cadastro'], { queryParams: { "id": id } });
+    this.router.navigate([`/cadastro/${id}`]);
   }
 }

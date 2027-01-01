@@ -1,4 +1,4 @@
-import { Component, OnInit, Query } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FlexLayoutModule } from '@angular/flex-layout';
 import { MatCardModule, MatCardHeader } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -9,6 +9,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { Cliente } from './cliente';
 import { ClienteService } from '../cliente.service';
 import { ActivatedRoute } from '@angular/router';
+import { Query } from '@angular/core';
 
 @Component({
   imports: [
@@ -31,11 +32,11 @@ export class Cadastro implements OnInit {
 
   constructor(
     private clienteService: ClienteService,
-    private router: ActivatedRoute,
+    private router: ActivatedRoute
   ) {}
   ngOnInit(): void {
     const id = this.router.snapshot.params['id'];
-    console.log(id);
+    
   }
 
   salvar() {
